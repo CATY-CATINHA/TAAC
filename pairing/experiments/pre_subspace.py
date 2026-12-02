@@ -74,7 +74,7 @@ def paired_rows(dataset, X, y, train, test, split, seeds):
             yield metric_row(dataset, X.shape[1], len(train), y[test], split, seed, name, scores)
 
 
-def run_suite(suite, cache, *, evaluate=paired_rows, synthetic_seeds=NEW_SEEDS):
+def run_suite(suite, cache, *, evaluate=paired_rows, synthetic_seeds=NEW_SEEDS, real_datasets=None):
     if suite == "synthetic":
         for seed in synthetic_seeds:
             print(f"Synthetic seed {seed}", flush=True)
@@ -83,6 +83,8 @@ def run_suite(suite, cache, *, evaluate=paired_rows, synthetic_seeds=NEW_SEEDS):
                 yield from evaluate(f"{d}D", data.X, data.y, train, test, 0, [seed])
     else:
         for row in pd.read_csv(MANIFEST).itertuples():
+            if real_datasets is not None and row.dataset not in real_datasets:
+                continue
             X, y = verified_data(row, cache)
             print(row.dataset, flush=True)
             splitter = StratifiedShuffleSplit(n_splits=3, test_size=0.30, random_state=0)
