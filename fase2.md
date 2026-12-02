@@ -628,3 +628,22 @@ ADERH oficial como baseline científica. A conclusão que se reproduziu foi a
 vantagem dos subespaços no cenário controlado com muitas features de ruído.
 A melhoria geral sobre o original em dados reais continua por demonstrar.
 [Protocolo CP5](pairing/experiments/cp5_protocol.md) · [Resultados e verificação](pairing/experiments/results/cp5/README.md).
+
+## Após o CP5 · Os dois modelos encontram anomalias diferentes?
+
+Fizemos um diagnóstico exploratório nos onze datasets de desenvolvimento do
+CP0. Para cada dataset usámos o primeiro split estratificado, a seed de
+modelo 0 e a normalização ajustada no treino. Comparámos as anomalias entre
+os 5% de pontos de teste com maior score no original e no pre-subspace de
+dez features, arredondando o número de alertas para cima. Em sete datasets
+os dois modelos identificaram exatamente as mesmas anomalias nesse conjunto.
+Em Pendigits, com 104 alertas por modelo, identificaram 23 anomalias em
+comum e mais duas exclusivas de cada modelo. A união das listas teria um
+orçamento de alertas maior.
+
+**Proposta para o CP6.** Combinar 128 estimadores do ADERH original com 128
+do pre-subspace. Cada metade ordena os pontos pelo score e a média das duas
+posições dá a ordenação final. Comparar a AP e o número de anomalias
+identificadas com o mesmo orçamento de 5% de alertas, nos splits e seeds de
+desenvolvimento. A passagem a novos dados dependerá de um ganho sobre as
+duas referências que se mantenha ao excluir o dataset mais favorável.
