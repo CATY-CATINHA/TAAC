@@ -57,7 +57,7 @@ def evaluate(dataset, X, y, train, test, split, seeds):
             yield {**measured[key], "model": name}
 
 
-def run_unit(unit, suite, cache):
+def run_unit(unit, suite, cache, evaluate=evaluate):
     selection = {"synthetic_seeds": [unit]} if suite == "synthetic" else {"real_datasets": [unit]}
     return list(run_suite(suite, cache, evaluate=evaluate, **selection))
 
@@ -72,7 +72,7 @@ def check_reference(runs, suite):
                                   reference.set_index(keys)[cols].sort_index(), rtol=0, atol=1e-12)
 
 
-def summarize(runs, suite):
+def summarize(runs, suite, contrasts=CONTRASTS):
     measures = [*METRICS, "coverage", "fit_cpu_s", "score_cpu_s"]
     enriched = runs.assign(coverage=1 - runs.uncovered_fraction)
     summary = enriched.groupby(["dataset", "model"])[measures].mean().reset_index()
@@ -86,7 +86,7 @@ def summarize(runs, suite):
             scores = group.pivot(index=["dataset", "split", "seed"], columns="model", values=metric)
             if suite == "real":
                 scores = scores.groupby(level="dataset").mean()
-            for candidate, control in CONTRASTS:
+            for candidate, control in contrasts:
                 delta = (scores[candidate] - scores[control]).to_numpy()
                 effects.append(dict(dataset=dataset, metric=metric, candidate=candidate,
                                     control=control, **paired_difference(delta)))

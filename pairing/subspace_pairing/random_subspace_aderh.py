@@ -35,6 +35,11 @@ class RandomSubspaceADERH(ADERH):
         self.max_features = max_features
         self.shuffle_radii = shuffle_radii
 
+    def _allocate_subspaces(self, X):
+        self.subspace_dim_ = min(int(self.max_features), X.shape[1])
+        self._feature_indices = np.empty((self.n_estimators, self.subspace_dim_), dtype=int)
+        self._centers = np.empty((self.n_estimators, 2 * self.n, self.subspace_dim_))
+
     def fit(self, X, y=None):
         """Fit corrected random-pair hyperspheres in random subspaces."""
 
@@ -48,6 +53,8 @@ class RandomSubspaceADERH(ADERH):
             )
         if self.n < 2:
             raise ValueError("n must be at least 2.")
+        if not isinstance(self.n_estimators, (int, np.integer)) or self.n_estimators < 1:
+            raise ValueError("n_estimators must be a positive integer")
         if not isinstance(self.max_features, (int, np.integer)):
             raise ValueError("max_features must be an integer")
         if self.max_features < 1:
@@ -56,18 +63,6 @@ class RandomSubspaceADERH(ADERH):
             raise ValueError("shuffle_radii must be boolean")
 
         n_anchors = self.n
-        self.subspace_dim_ = min(int(self.max_features), n_features)
-        self._feature_indices = np.empty(
-            (self.n_estimators, self.subspace_dim_),
-            dtype=int,
-        )
-        self._centers = np.empty(
-            (
-                self.n_estimators,
-                2 * n_anchors,
-                self.subspace_dim_,
-            )
-        )
         self._sq_radii = np.empty(
             (self.n_estimators, 2 * n_anchors)
         )
@@ -78,6 +73,7 @@ class RandomSubspaceADERH(ADERH):
             max_int,
             size=self.n_estimators,
         )
+        self._allocate_subspaces(X)
 
         for estimator_index in range(self.n_estimators):
             rnd = check_random_state(self._seeds[estimator_index])
@@ -103,7 +99,7 @@ class RandomSubspaceADERH(ADERH):
             feature_indices = np.sort(
                 rnd.choice(
                     n_features,
-                    self.subspace_dim_,
+                    len(self._feature_indices[estimator_index]),
                     replace=False,
                 )
             )
