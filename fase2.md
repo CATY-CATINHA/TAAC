@@ -578,3 +578,17 @@ pre-subspace e 0,5407 do original. O intervalo de confiança do delta face
 ao pre-subspace abrange zero. Mantemos o pre-subspace como referência e
 guardamos o CP1 como primeira experiência de seleção adaptativa.
 [Relatório e ficheiros dos checkpoints](pairing/experiments/results/lid_gate_v1/README.md).
+
+## CP3 · Separar o tamanho dos subespaços da atribuição dos raios
+
+Cruzámos 5, 10, 20 e todas as features com raios alinhados e baralhados,
+mantendo o orçamento de 256 estimadores e os dados de desenvolvimento do CP0.
+Em 100D sintético, reduzir todas as features a dez com os raios baralhados
+aumenta a AP em 0,0987. Dentro do subespaço de dez, baralhar os raios
+acrescenta 0,0117. Nos onze datasets reais, a primeira comparação dá
++0,0126 de AP (IC 95% de −0,0132 a +0,0547) e a segunda +0,0230.
+
+Mantemos o pre-subspace de dez features como referência. Os diferentes
+tamanhos favorecem datasets distintos, o que justifica comparar uma mistura
+fixa de 5, 10 e 20 features no CP4. O CP3 utilizou apenas dados já observados.
+[Protocolo CP3](pairing/experiments/cp3_protocol.md) · [Resultados e decisão](pairing/experiments/results/cp3/README.md).

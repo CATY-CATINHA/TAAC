@@ -109,3 +109,20 @@ selection rule, its three controls and the commands for both suites.
 The [paired comparison](results/lid_gate_v1/README.md) records the decisions
 and effects relative to each control. New executions default to
 `results/current/lid_gate_v1/`.
+
+## CP3 · Feature budgets and radius reassignment
+
+The [development protocol](cp3_protocol.md) fixes the eight factorial cells
+and the official ADERH reference. Run from the repository root with the CP0
+datasets in the local cache.
+
+```bash
+python -m pairing.experiments.pre_subspace fetch
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pairing.experiments.cp3 real --workers 5
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pairing.experiments.cp3 synthetic --workers 5
+```
+
+By default these commands write to `results/current/cp3/`. Each suite
+verifies both reference models against the archived CP0 runs before writing
+its run table, summary, paired contrasts and metadata. The
+[CP3 report](results/cp3/README.md) links to the reviewed snapshot.

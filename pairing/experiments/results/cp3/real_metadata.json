@@ -1,0 +1,52 @@
+{
+  "revision": "e2cacc282c7e86e51e6e1107be072be0ca9a4835",
+  "worktree_dirty_at_start": false,
+  "suite": "real",
+  "baseline_revision": "a15791d",
+  "models": [
+    "original",
+    "5_aligned",
+    "5_shuffled",
+    "10_aligned",
+    "10_shuffled",
+    "20_aligned",
+    "20_shuffled",
+    "all_aligned",
+    "all_shuffled"
+  ],
+  "budgets": [
+    5,
+    10,
+    20,
+    "all"
+  ],
+  "base_parameters": {
+    "n_estimators": 256,
+    "n": 18,
+    "contamination": 0.1
+  },
+  "seeds": [
+    0,
+    1,
+    2,
+    100,
+    1000
+  ],
+  "reference_parity_atol": 1e-12,
+  "adbench_revision": "3dac8221081e190f157d78e93bfa8867f90d0965",
+  "manifest_sha256": "1f2309c87ba4b5243fc3793b113f34be941298966cfa16ccbb9898e1ed77bd60",
+  "workers": 5,
+  "timing": "per-process CPU seconds",
+  "python": "3.11.16",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "packages": {
+    "aderh": "1.0.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3"
+  }
+}
