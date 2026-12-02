@@ -592,3 +592,21 @@ Mantemos o pre-subspace de dez features como referência. Os diferentes
 tamanhos favorecem datasets distintos, o que justifica comparar uma mistura
 fixa de 5, 10 e 20 features no CP4. O CP3 utilizou apenas dados já observados.
 [Protocolo CP3](pairing/experiments/cp3_protocol.md) · [Resultados e decisão](pairing/experiments/results/cp3/README.md).
+
+## CP4 · Mistura de 5, 10 e 20 features dentro do ensemble
+
+Mantivemos os 256 estimadores e distribuímos 86 por subespaços de cinco
+features, 85 por dez e 85 por vinte. No painel dos onze datasets reais,
+a mistura fixa atingiu AP média de **0,5540**, face a **0,5503** do
+pre-subspace e **0,5407** do ADERH original. O ganho sobre o pre-subspace
+foi de +0,00366 (IC bootstrap marginal de 95% de +0,00109 a +0,00657).
+Sobre o ADERH original, o intervalo inclui zero e a ROC-AUC média continua
+mais alta no original. Nos dados sintéticos a mistura manteve a vantagem do
+subespaço sobre o original em alta dimensão.
+
+Atribuir os tamanhos pela LID das âncoras produziu AP de 0,5531, face a
+0,5539 ao permutar os mesmos tamanhos entre estimadores. A mistura fixa
+cumpriu o critério para avançar ao CP5. Levamos essa configuração para
+validação independente com as seeds 50–69 e novos datasets reais, mantendo
+o pre-subspace e o original como referências.
+[Protocolo CP4](pairing/experiments/cp4_protocol.md) · [Resultados e decisão](pairing/experiments/results/cp4/README.md).

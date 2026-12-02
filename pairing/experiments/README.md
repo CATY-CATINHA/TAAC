@@ -126,3 +126,20 @@ By default these commands write to `results/current/cp3/`. Each suite
 verifies both reference models against the archived CP0 runs before writing
 its run table, summary, paired contrasts and metadata. The
 [CP3 report](results/cp3/README.md) links to the reviewed snapshot.
+
+## CP4 · Mixed feature budgets and anchor LID
+
+The [development protocol](cp4_protocol.md) fixes the cyclic, LID-ranked
+and permuted assignments of 5, 10 and 20 features. Each ensemble uses
+256 estimators. With the CP0 datasets in the local cache, run both suites
+from the repository root.
+
+```bash
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pairing.experiments.cp4 real --workers 5
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pairing.experiments.cp4 synthetic --workers 5
+```
+
+The commands write raw runs, paired effects, summaries and metadata to
+`results/current/cp4/`. The raw runs record effective feature use, nominal
+budget counts and training LID diagnostics. The [CP4 report](results/cp4/README.md)
+links to the reviewed results.

@@ -1,0 +1,89 @@
+{
+  "revision": "4ba72e73dfead9c5c063fef48237f341ef6530ca",
+  "worktree_dirty_at_start": false,
+  "suite": "synthetic",
+  "models": [
+    "original",
+    "10_shuffled",
+    "mix_fixed",
+    "mix_lid",
+    "mix_permuted"
+  ],
+  "contrasts": [
+    [
+      "mix_fixed",
+      "10_shuffled"
+    ],
+    [
+      "mix_lid",
+      "mix_permuted"
+    ],
+    [
+      "mix_lid",
+      "mix_fixed"
+    ],
+    [
+      "mix_lid",
+      "10_shuffled"
+    ],
+    [
+      "mix_fixed",
+      "original"
+    ],
+    [
+      "mix_lid",
+      "original"
+    ]
+  ],
+  "budgets": [
+    5,
+    10,
+    20
+  ],
+  "lid_k": 20,
+  "base_parameters": {
+    "n_estimators": 256,
+    "n": 18,
+    "contamination": 0.1
+  },
+  "seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29
+  ],
+  "baseline_revision": "a15791d",
+  "reference_parity_atol": 1e-12,
+  "adbench_revision": "3dac8221081e190f157d78e93bfa8867f90d0965",
+  "manifest_sha256": "1f2309c87ba4b5243fc3793b113f34be941298966cfa16ccbb9898e1ed77bd60",
+  "workers": 5,
+  "timing": "per-process CPU seconds",
+  "python": "3.11.16",
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "packages": {
+    "aderh": "1.0.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "pandas": "2.3.3"
+  }
+}
