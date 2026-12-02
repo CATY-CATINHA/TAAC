@@ -46,6 +46,12 @@ dimension-only selector. Synthetic seeds 30–49 are paired within that run.
 The real panel repeats the CP0 splits and checks both baselines against its
 archived metrics.
 
+The [CP3 ablation](results/cp3/README.md) crossed feature budgets and radius
+assignment. The [CP4 comparison](results/cp4/README.md) selected the cyclic
+5/10/20 mix for independent validation. The [CP5 holdout](results/cp5/README.md)
+compares that frozen mix, the ten-feature model and official ADERH on fourteen
+new real datasets and synthetic seeds 50–69.
+
 ## Historical snapshots
 
 The tracked `full_*`, `smoke_*`, and `rank_based/full_*` artifacts were produced

@@ -42,6 +42,13 @@ adaptive checkpoint uses median training LID to select the original model
 or that fixed candidate. The comparison includes eleven real datasets and a
 dimension-only control. [Checkpoint results](pairing/experiments/results/lid_gate_v1/README.md).
 
+The final subspace checkpoint compared a fixed mix of 5, 10 and 20 features
+with the ten-feature model and official ADERH on 14 new real datasets and
+20 reserved synthetic seeds. The mix retained the high-dimensional synthetic
+gain over ADERH. Its small development gain over ten features did not
+replicate on the new real panel. The ten-feature model remains the reference
+subspace variant. [CP5 validation report](pairing/experiments/results/cp5/README.md).
+
 The development/validation split, exact results, remaining alternatives and
 pre-registered success criteria are documented in [`fase2.md`](fase2.md).
 

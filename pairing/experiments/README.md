@@ -143,3 +143,19 @@ The commands write raw runs, paired effects, summaries and metadata to
 `results/current/cp4/`. The raw runs record effective feature use, nominal
 budget counts and training LID diagnostics. The [CP4 report](results/cp4/README.md)
 links to the reviewed results.
+
+## CP5 · Independent validation of the fixed mix
+
+The CP5 holdout contains 14 new real datasets and synthetic seeds 50–69.
+The three models use the same splits and test batches. Fetch verifies each
+archive against its pinned SHA-256 and reuses the local cache on later runs.
+
+```bash
+python -m pairing.experiments.cp5 fetch
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pairing.experiments.cp5 real --workers 5
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m pairing.experiments.cp5 synthetic --workers 5
+```
+
+Outputs default to `results/current/cp5/`. Each suite writes its raw runs,
+summary, paired effects and metadata. [Frozen protocol](cp5_protocol.md) ·
+[Dataset manifest](data/cp5_manifest.csv) · [Validation report](results/cp5/README.md).

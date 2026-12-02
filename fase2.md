@@ -610,3 +610,21 @@ cumpriu o critério para avançar ao CP5. Levamos essa configuração para
 validação independente com as seeds 50–69 e novos datasets reais, mantendo
 o pre-subspace e o original como referências.
 [Protocolo CP4](pairing/experiments/cp4_protocol.md) · [Resultados e decisão](pairing/experiments/results/cp4/README.md).
+
+## CP5 · Conclusão da etapa de subespaços
+
+Congelámos a mistura do CP4 e comparámo-la com o pre-subspace de dez
+features e com o ADERH original em 14 novos datasets reais e nas seeds
+sintéticas 50–69. No novo painel real, a AP média foi 0,5261 com dez
+features, 0,5236 com a mistura e 0,5213 com o original. O ganho da mistura
+observado no CP4 não se repetiu. O delta face ao pre-subspace foi −0,00258
+(IC 95% de −0,00572 a +0,00003), e o delta sobre o original foi +0,00221
+(IC 95% de −0,01205 a +0,01662).
+
+No sintético, a mistura superou o original em AP nas 20 seeds a 100D,
+200D e 500D. Nestas três dimensões, dez features deram uma AP média
+ainda maior. **Mantemos o pre-subspace como variante de referência** e o
+ADERH oficial como baseline científica. A conclusão que se reproduziu foi a
+vantagem dos subespaços no cenário controlado com muitas features de ruído.
+A melhoria geral sobre o original em dados reais continua por demonstrar.
+[Protocolo CP5](pairing/experiments/cp5_protocol.md) · [Resultados e verificação](pairing/experiments/results/cp5/README.md).
