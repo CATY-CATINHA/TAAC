@@ -31,7 +31,7 @@ CONTRASTS = (
 DEFAULT_OUTPUT = Path("pairing/experiments/results/current/cp4")
 
 
-def evaluate(dataset, X, y, train, test, split, seeds):
+def evaluate(dataset, X, y, train, test, split, seeds, *, assignments=("fixed", "lid", "permuted")):
     a, b, _ = scale_train_test(X[train], X[test])
     for seed in seeds:
         params = dict(**MODEL_CONFIGS["original"]["parameters"], random_state=seed)
@@ -40,7 +40,7 @@ def evaluate(dataset, X, y, train, test, split, seeds):
             "10_shuffled": MODEL_CONFIGS[CANDIDATE]["class"](
                 **MODEL_CONFIGS[CANDIDATE]["parameters"], random_state=seed),
             **{f"mix_{rule}": MixedSubspaceADERH(**params, assignment=rule)
-               for rule in ("fixed", "lid", "permuted")},
+               for rule in assignments},
         }
         fixed_scores = None
         for name, model in detectors.items():

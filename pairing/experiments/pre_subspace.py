@@ -23,24 +23,25 @@ MANIFEST = HERE / "data/adbench_manifest.csv"
 CACHE = Path("pairing/experiments/data/adbench")
 OUTPUT = Path("pairing/experiments/results/current/pre_subspace")
 ADBENCH_REV = "3dac8221081e190f157d78e93bfa8867f90d0965"
-SOURCE = f"https://raw.githubusercontent.com/Minqi824/ADBench/{ADBENCH_REV}/adbench/datasets/Classical/"
+ADBENCH_SOURCE = f"https://raw.githubusercontent.com/Minqi824/ADBench/{ADBENCH_REV}/adbench/datasets/"
+SOURCE = ADBENCH_SOURCE + "Classical/"
 CANDIDATE = "random_subspace_10_shuffled"
 MODELS = ("original", CANDIDATE)
 REAL_SEEDS = (0, 1, 2, 100, 1000)
 NEW_SEEDS = range(10, 30)
 
 
-def verified_data(row, cache, download=False):
+def verified_data(row, cache, download=False, *, source=SOURCE):
     path = cache / row.file
     if not path.exists():
         if not download:
-            raise FileNotFoundError(f"{path} is missing. Run pre_subspace fetch first.")
-        cache.mkdir(parents=True, exist_ok=True)
-        with urlopen(SOURCE + row.file, timeout=60) as response:
+            raise FileNotFoundError(f"{path} is missing. Run the fetch command for this benchmark first.")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with urlopen(source + row.file, timeout=60) as response:
             content = response.read()
         if hashlib.sha256(content).hexdigest() != row.sha256:
             raise ValueError(f"Unexpected download checksum for {path.name}")
-        with NamedTemporaryFile(dir=cache, delete=False) as temp:
+        with NamedTemporaryFile(dir=path.parent, delete=False) as temp:
             temp.write(content)
         Path(temp.name).replace(path)
     if hashlib.sha256(path.read_bytes()).hexdigest() != row.sha256:
@@ -74,7 +75,8 @@ def paired_rows(dataset, X, y, train, test, split, seeds):
             yield metric_row(dataset, X.shape[1], len(train), y[test], split, seed, name, scores)
 
 
-def run_suite(suite, cache, *, evaluate=paired_rows, synthetic_seeds=NEW_SEEDS, real_datasets=None):
+def run_suite(suite, cache, *, evaluate=paired_rows, synthetic_seeds=NEW_SEEDS, real_datasets=None,
+              manifest=MANIFEST, source=SOURCE):
     if suite == "synthetic":
         for seed in synthetic_seeds:
             print(f"Synthetic seed {seed}", flush=True)
@@ -82,10 +84,10 @@ def run_suite(suite, cache, *, evaluate=paired_rows, synthetic_seeds=NEW_SEEDS, 
                 train, test = split_indices(data.y, random_state=seed)
                 yield from evaluate(f"{d}D", data.X, data.y, train, test, 0, [seed])
     else:
-        for row in pd.read_csv(MANIFEST).itertuples():
+        for row in pd.read_csv(manifest).itertuples():
             if real_datasets is not None and row.dataset not in real_datasets:
                 continue
-            X, y = verified_data(row, cache)
+            X, y = verified_data(row, cache, source=source)
             print(row.dataset, flush=True)
             splitter = StratifiedShuffleSplit(n_splits=3, test_size=0.30, random_state=0)
             for split, (train, test) in enumerate(splitter.split(X, y)):
