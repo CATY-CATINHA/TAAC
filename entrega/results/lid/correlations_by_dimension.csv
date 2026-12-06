@@ -1,0 +1,9 @@
+lid_metric,aderh_metric,spearman_rho,p_value,matches_expected_direction
+lid_mean,relative_contrast,-1.0,0.0,True
+lid_mean,uncovered_fraction,0.9759000729485332,3.43640280761214e-05,True
+lid_mean,roc_auc,-1.0,0.0,True
+lid_mean,average_precision,-1.0,0.0,True
+lid_median,relative_contrast,-1.0,0.0,True
+lid_median,uncovered_fraction,0.9759000729485332,3.43640280761214e-05,True
+lid_median,roc_auc,-1.0,0.0,True
+lid_median,average_precision,-1.0,0.0,True

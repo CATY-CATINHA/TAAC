@@ -1,0 +1,8 @@
+# Versions used in the repository runs (Python 3.11.16); the notebook supports Python 3.10-3.13
+aderh==1.0.0
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+pandas==2.3.3
+# matplotlib is not recorded in the run metadata of the repository; any 3.8-3.x release works for the figures
+matplotlib>=3.8,<4

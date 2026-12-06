@@ -1,0 +1,42 @@
+{
+  "estimator": "MLE-LID",
+  "distance": "euclidean",
+  "k": 20,
+  "population": "all scaled training observations",
+  "labels_used_for_lid": false,
+  "self_neighbor_excluded": true,
+  "dimensions": [
+    2,
+    5,
+    10,
+    20,
+    50,
+    100,
+    200,
+    500
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "split": "StratifiedShuffleSplit 70/30 (labels used only to reproduce the Phase 1 split)",
+  "preprocessing": "MinMaxScaler fitted on the training split only",
+  "environment": {
+    "python": "3.11.8",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "packages": {
+      "numpy": "2.4.6",
+      "pandas": "2.3.3",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.17.1"
+    }
+  }
+}
